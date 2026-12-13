@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Shuffler • Mis Lilya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Sans+Armenian:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Երաժշտության կառավարման պանել՝ վերևի աջ անկյունում -->
+    <div class="sound-panel" title="Երաժշտության կառավարում">
+        <button type="button" id="micMusicBtn" class="mic-btn" title="Միացնել / Անջատել երգը">🎤</button>
+        <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="0.5" title="Ձայնի բարձրություն">
+    </div>
+
+    <!--
+        ԱՅՍՏԵՂ ԴՐՈՒ ՔՈ ԵՐԳԻ ՖԱՅԼԻ ԱՆՈՒՆԸ / ՈՒՂԻՆ (օրինակ՝ src="song.mp3")։
+    -->
+    <audio id="bgMusic" src="songik.mp3" loop preload="auto"></audio>
+
+    <!-- 20 ՄԵՄԵՐԻ ՆԿԱՐՆԵՐԻ ՀՂՈՒՄՆԵՐ (քո տված հղումները) -->
+    <div id="media-sources" style="display: none;">
+        <span class="meme-source" data-url="https://i.pinimg.com/736x/49/21/aa/4921aab42fe1e0fc8d84f73f7b77cd60.jpg?nii=t"></span>
+        <span class="meme-source" data-url="https://i.imgur.com/LaBF49nh.jpg"></span>
+        <span class="meme-source" data-url="https://i.pinimg.com/originals/65/6b/ba/656bbac9f32f1f33ab1da2bd170a9bee.jpg"></span>
+        <span class="meme-source" data-url="https://ih1.redbubble.net/image.5356257857.1226/flat,750x,075,f-pad,750x1000,f8f8f8.u1.jpg"></span>
+        <span class="meme-source" data-url="https://i.pinimg.com/originals/ff/9a/0a/ff9a0ae6fbadcb9752710613a6e99f75.jpg?nii=t"></span>
+        <span class="meme-source" data-url="https://static.kinoafisha.info/upload/articles/377602011409.jpg"></span>
+        <span class="meme-source" data-url="https://cs.pikabu.ru/post_img/2013/01/30/11/1359567113_205626952.jpg"></span>
+        <span class="meme-source" data-url="https://cdn.kanobu.ru/articles/pics/be60fdd1-336b-452b-8d1b-4030f3bc5503.jpg"></span>
+        <span class="meme-source" data-url="https://yt3.googleusercontent.com/eXex7TIDdKmzur_w7kxPCLe2pD9UpX0s01hBvNm2YMmVso6k_EyotFPVpNhStTjTY2jHTF906A=s900-c-k-c0x00ffffff-no-rj"></span>
+        <span class="meme-source" data-url="https://i.pinimg.com/736x/d1/cf/24/d1cf24f012bbca2126b3b6dffbd7758c.jpg?nii=t"></span>
+        <span class="meme-source" data-url="https://i.ytimg.com/vi/g8IxMFqhjio/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGDQgOSh_MA8=&amp;rs=AOn4CLCIFu6rKS38thYYmjADczkqndpabw"></span>
+        <span class="meme-source" data-url="https://media1.tenor.com/m/osyF8cijH5cAAAAd/hahaha-u-suck.gif"></span>
+        <span class="meme-source" data-url="https://yt3.googleusercontent.com/FWk1pgC2IRzUP9yHspU48obVcqdmbKKhiieE0kvSg8rufuH5XKDhH2TRt1xdUnBK-ZufS0g_=s900-c-k-c0x00ffffff-no-rj"></span>
+        <span class="meme-source" data-url="https://i.pinimg.com/736x/84/ca/a6/84caa68bb9cfd33f858fe6dc4de753a7.jpg"></span>
+        <span class="meme-source" data-url="https://i.ytimg.com/vi/f5EeaYheFYE/maxresdefault.jpg"></span>
+        <span class="meme-source" data-url="https://pic.rtbcdn.ru/user/2025-04-05/cb/d0/cbd08580a00019555abafc2c9a690613.jpg"></span>
+        <span class="meme-source" data-url="https://yt3.googleusercontent.com/U3qM-zjzLgWLgg0dAle7oJ8y3u_0FIbPL5NuLjI1IbAv6_K0Hz0jiHNa2HBgoxJ_ME2tsq1Ikw=s900-c-k-c0x00ffffff-no-rj"></span>
+        <span class="meme-source" data-url="https://i.pinimg.com/736x/49/bd/02/49bd0210aa08478e4471e07032340dee.jpg"></span>
+        <span class="meme-source" data-url="https://i.pinimg.com/originals/79/a7/57/79a757629dae0ed00d5e3befa56d4643.jpg?nii=t"></span>
+        <span class="meme-source" data-url="https://pic.rtbcdn.ru/user/2026-04-28/e8/48/e848ced451a2a268789a71fd5da869e8.jpg"></span>
+    </div>
+
+    <div class="container">
+        <h1>Split Into Teams</h1>
+        <p class="subtitle">Special for <span>Mis Lilya</span> ♥</p>
+
+        <!-- Մասնակիցների մուտքագրման հատված՝ 1 դաշտ + (+) կոճակ -->
+        <div class="input-controls">
+            <div class="inputs-grid" id="inputsContainer">
+                <div class="input-row">
+                    <input type="text" placeholder="Name 1" class="name-input">
+                    <button type="button" id="addNameBtn" class="plus-btn" title="Ավելացնել մասնակից">+</button>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" id="shuffleBtn">✨ Shuffle & Split ✨</button>
+
+        <!-- Քարտերը կստեղծվեն ըստ մասնակիցների քանակի (2-ական հոգի, իսկ կենտի դեպքում՝ 1 խումբ 3 հոգով) -->
+        <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+
+    <!-- Ներքևի ձախ անկյունում՝ Extra team կոճակ -->
+    <button type="button" id="extraTeamBtn" class="extra-team-btn" disabled title="Ընտրել լրացուցիչ առաջադրանքի թիմ">
+        Extra team
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

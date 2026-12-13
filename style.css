@@ -1,0 +1,573 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Noto Sans Armenian', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #281536 0%, #110c18 100%);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+/* Վերևի աջ անկյունի երաժշտության պանել */
+.sound-panel {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(34, 18, 48, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 133, 162, 0.38);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.mic-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 133, 162, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mic-btn:hover {
+    transform: scale(1.06);
+    background: rgba(255, 94, 142, 0.28);
+}
+
+.mic-btn.is-playing {
+    background: linear-gradient(135deg, #ff5e8e 0%, #9b51e0 100%);
+    border-color: #ffd1dc;
+    box-shadow: 0 0 16px rgba(255, 94, 142, 0.65);
+}
+
+.volume-slider {
+    width: 84px;
+    cursor: pointer;
+    accent-color: #ff5e8e;
+}
+
+/* Ներքևի ձախ անկյունի Extra team կոճակ */
+.extra-team-btn {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 130;
+    padding: 13px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 209, 220, 0.55);
+    background: linear-gradient(135deg, #ff5e8e 0%, #9b51e0 100%);
+    color: #ffffff;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(155, 81, 224, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.extra-team-btn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(255, 94, 142, 0.65);
+}
+
+.extra-team-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.extra-team-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    filter: grayscale(0.45);
+    box-shadow: none;
+}
+
+.container {
+    max-width: 960px;
+    width: 100%;
+    text-align: center;
+    padding-bottom: 56px;
+}
+
+h1 {
+    margin-bottom: 8px;
+    font-size: 2.1rem;
+    color: #f8e8f8;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    margin-bottom: 26px;
+    font-size: 1rem;
+    color: #d8b4e2;
+}
+
+.subtitle span {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #ff85a2;
+    margin: 0 3px;
+}
+
+/* Մուտքագրման դաշտեր և (+) կոճակ */
+.input-controls {
+    margin-bottom: 24px;
+}
+
+.inputs-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.name-input {
+    width: 190px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 133, 162, 0.28);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.name-input::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+.name-input:focus {
+    border-color: #ff85a2;
+    box-shadow: 0 0 14px rgba(255, 133, 162, 0.3);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.plus-btn,
+.remove-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 133, 162, 0.45);
+    background: rgba(255, 94, 142, 0.18);
+    color: #ffd1dc;
+    font-size: 1.35rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.plus-btn:hover,
+.remove-btn:hover {
+    transform: scale(1.08);
+    background: rgba(255, 94, 142, 0.35);
+    box-shadow: 0 0 14px rgba(255, 94, 142, 0.35);
+}
+
+.remove-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #e5b8c8;
+}
+
+/* Գլխավոր կոճակ */
+#shuffleBtn {
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff5e8e 0%, #9b51e0 100%);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-bottom: 42px;
+    box-shadow: 0 6px 20px rgba(255, 94, 142, 0.35);
+    transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+}
+
+#shuffleBtn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(255, 94, 142, 0.55);
+}
+
+#shuffleBtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Քարտերի դասավորություն */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 24px;
+    position: relative;
+}
+
+/* 3D Շրջվելու Անիմացիայի Կոնտեյներ */
+.card-container {
+    perspective: 1300px;
+    height: 295px;
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.2s ease;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    border-radius: 18px;
+}
+
+.card.flipping-now {
+    box-shadow: 0 0 32px rgba(255, 133, 162, 0.5), 0 18px 36px rgba(0, 0, 0, 0.65);
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* Թղթախաղի նման հավաքվելու և խառնվելու անիմացիա */
+.card-container.deck-shuffling .card {
+    animation: deckShuffle 1.5s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@keyframes deckShuffle {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    22% {
+        transform: translate(var(--gather-x, 0px), var(--gather-y, 0px)) rotate(var(--tilt-a, -9deg)) scale(0.95);
+    }
+    45% {
+        transform: translate(calc(var(--gather-x, 0px) + var(--riffle-x, 38px)), calc(var(--gather-y, 0px) - 14px)) rotate(12deg) scale(1.02);
+    }
+    68% {
+        transform: translate(calc(var(--gather-x, 0px) - var(--riffle-x, 38px)), calc(var(--gather-y, 0px) + 10px)) rotate(-12deg) scale(1.02);
+    }
+    86% {
+        transform: translate(var(--gather-x, 0px), var(--gather-y, 0px)) rotate(3deg) scale(0.98);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+/* Extra team-ի դանդաղ խառնելու փուլ */
+.card-container.extra-swirling .card {
+    animation: extraSlowSwirl 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@keyframes extraSlowSwirl {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translate(calc(var(--gather-x, 0px) * 0.72), calc(var(--gather-y, 0px) * 0.72)) rotate(var(--tilt-a, -10deg)) scale(0.93);
+    }
+    50% {
+        transform: translate(calc(var(--gather-x, 0px) * 0.72 + var(--riffle-x, 38px)), calc(var(--gather-y, 0px) * 0.72 - 10px)) rotate(14deg) scale(1.03);
+    }
+    75% {
+        transform: translate(calc(var(--gather-x, 0px) * 0.72 - var(--riffle-x, 38px)), calc(var(--gather-y, 0px) * 0.72 + 10px)) rotate(-14deg) scale(0.96);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+/* Մյուս քարտերը փոքրանում և կողքերով գնում են */
+.card-container.extra-dismissed {
+    opacity: 0;
+    transform: translate(var(--dismiss-x, 0px), var(--dismiss-y, 24px)) scale(0.45) rotate(var(--dismiss-rot, 0deg));
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+/* Ընտրված քարտը դուրս է գալիս առաջ և մեծանում */
+.card-container.extra-chosen-spotlight {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(350px, 86vw);
+    height: min(440px, 66vh);
+    z-index: 250;
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 1;
+    filter: none;
+    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), width 1.25s cubic-bezier(0.22, 1, 0.36, 1), height 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-container.extra-chosen-spotlight .card {
+    box-shadow: 0 0 48px rgba(255, 133, 162, 0.72), 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+
+.extra-task-badge {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 94, 142, 0.35), rgba(155, 81, 224, 0.35));
+    border: 1px solid rgba(255, 209, 220, 0.65);
+    color: #fff0f5;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+/* Քարտի երկու կողմերի ընդհանուր ոճը */
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+/* Քարտի ՓԱԿ մասը՝ Mis Lilya և սրտիկներ */
+.card-front {
+    background: linear-gradient(145deg, #4b1d52 0%, #8e2de2 45%, #e94057 100%);
+    border: 2px solid rgba(255, 215, 230, 0.45);
+}
+
+.card-front::after {
+    content: "";
+    position: absolute;
+    top: -120%;
+    left: -60%;
+    width: 60%;
+    height: 300%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.22),
+        transparent
+    );
+    transform: rotate(25deg);
+    animation: cardShimmer 4.5s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes cardShimmer {
+    0%, 70% {
+        left: -70%;
+    }
+    100% {
+        left: 140%;
+    }
+}
+
+.card-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.14;
+    background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px), radial-gradient(#ffd1dc 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    pointer-events: none;
+}
+
+.card-inner-frame {
+    width: 100%;
+    height: 100%;
+    border: 1.5px dashed rgba(255, 230, 240, 0.55);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.teacher-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.35rem;
+    font-weight: 700;
+    color: #fff5f8;
+    text-shadow: 0 2px 10px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 255, 255, 0.4);
+    margin: 10px 0;
+    transform: rotate(-4deg);
+}
+
+.hearts-top,
+.hearts-bottom {
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    color: #ffd1dc;
+    animation: pulseHearts 2.2s infinite ease-in-out;
+}
+
+.hearts-bottom {
+    animation-delay: 1.1s;
+}
+
+@keyframes pulseHearts {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.82;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* Քարտի ԲԱՑՎՈՂ մասը՝ միայն քարտի տարածքով ռանդոմ մեմի նկարով */
+.card-back {
+    background-color: #1d1029;
+    border: 1.5px solid rgba(255, 182, 193, 0.42);
+    transform: rotateY(180deg);
+    justify-content: space-between;
+    padding: 18px 14px;
+    overflow: hidden;
+}
+
+.card-meme-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.card-back-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(17, 10, 26, 0.74) 0%,
+        rgba(17, 10, 26, 0.56) 50%,
+        rgba(17, 10, 26, 0.8) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+.card-back > *:not(.card-meme-bg):not(.card-back-scrim) {
+    position: relative;
+    z-index: 2;
+}
+
+.team-title {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ff9ebb;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 158, 187, 0.35);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.players-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 6px 0;
+}
+
+.player-name {
+    font-size: 1.28rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 12px rgba(255, 133, 162, 0.35);
+}
+
+.pair-remark {
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: #ffe3ec;
+    background: rgba(25, 12, 36, 0.82);
+    border: 1px solid rgba(255, 158, 187, 0.42);
+    border-radius: 10px;
+    padding: 8px 10px;
+    width: 100%;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.card.flipped .pair-remark {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@media (max-width: 600px) {
+    .sound-panel {
+        top: 10px;
+        right: 10px;
+        gap: 6px;
+        padding: 6px 9px;
+    }
+
+    .mic-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+    }
+
+    .volume-slider {
+        width: 58px;
+    }
+
+    .extra-team-btn {
+        left: 12px;
+        bottom: 12px;
+        padding: 11px 18px;
+        font-size: 0.9rem;
+    }
+
+    .container {
+        margin-top: 38px;
+    }
+}
